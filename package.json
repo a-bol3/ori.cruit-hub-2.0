@@ -1,0 +1,32 @@
+{
+  "name": "ori-cruit-hub",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.8.1",
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "format": "turbo run format",
+    "clean": "turbo run clean && rimraf node_modules",
+    "dev:web": "pnpm --filter @ori/web dev",
+    "dev:api": "pnpm --filter @ori/api dev",
+    "dev:worker": "pnpm --filter @ori/worker dev",
+    "db:generate": "pnpm --filter @ori/api prisma:generate",
+    "db:migrate": "pnpm --filter @ori/api prisma:migrate",
+    "db:studio": "pnpm --filter @ori/api prisma:studio",
+    "infra:up": "docker compose up -d postgres redis minio",
+    "infra:down": "docker compose down",
+    "infra:logs": "docker compose logs -f postgres redis minio"
+  },
+  "devDependencies": {
+    "prisma": "6.19.3",
+    "rimraf": "^6.0.1",
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3"
+  }
+}
